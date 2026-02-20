@@ -1,0 +1,491 @@
+
+.quote-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 800px;
+  width: 100%;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.app-title {
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.quote-box {
+  margin-bottom: 30px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(248, 249, 250, 0.8);
+  border-radius: 15px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.quote-text {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 20px;
+  font-style: italic;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quote-author {
+  font-size: 1.2rem;
+  color: #666;
+  font-weight: bold;
+}
+
+.loading {
+  font-size: 1.2rem;
+  color: #667eea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.loader {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-message {
+  padding: 20px;
+  background-color: #fee;
+  border: 1px solid #fcc;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+.error-text {
+  color: #c33;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.button-container {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.new-quote-btn {
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  font-size: 1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  min-width: 140px;
+}
+
+.new-quote-btn.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.new-quote-btn.secondary {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.new-quote-btn.tertiary {
+  background: linear-gradient(135deg, #fd7e14 0%, #ffc107 100%);
+}
+
+.new-quote-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.new-quote-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.new-quote-btn:active {
+  transform: translateY(0);
+}
+
+.info-box {
+  background: rgba(102, 126, 234, 0.1);
+  border: 1px solid rgba(102, 126, 234, 0.3);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+.info-box p {
+  margin: 0;
+  color: #4a5568;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .quote-container {
+    padding: 20px;
+    margin: 10px;
+  }
+  
+  .app-title {
+    font-size: 1.5rem;
+  }
+  
+  .quote-text {
+    font-size: 1.3rem;
+  }
+  
+  .quote-author {
+    font-size: 1rem;
+  }
+  
+  .button-container {
+    flex-direction: column;
+  }
+  
+  .new-quote-btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #0f0c29;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Фоновые анимации */
+.background {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(88, 86, 214, 0.1), rgba(255, 154, 158, 0.1));
+    animation: float 20s infinite ease-in-out;
+}
+
+.shape:nth-child(1) {
+    width: 500px;
+    height: 500px;
+    top: -200px;
+    left: -200px;
+    animation-delay: 0s;
+}
+
+.shape:nth-child(2) {
+    width: 400px;
+    height: 400px;
+    bottom: -150px;
+    right: -150px;
+    animation-delay: 5s;
+}
+
+.shape:nth-child(3) {
+    width: 350px;
+    height: 350px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: 10s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(50px, -50px) scale(1.1);
+    }
+    66% {
+        transform: translate(-50px, 50px) scale(0.9);
+    }
+}
+
+/* Основной контейнер - соответствует app-container из React */
+.app-container {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    width: 100%;
+}
+
+/* Контейнер для цитаты - соответствует quote-container */
+.quote-container {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Заголовок - соответствует app-title */
+.app-title {
+    font-size: 3em;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+/* Блок с цитатой - соответствует quote-box */
+.quote-box {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 60px 50px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.quote-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+}
+
+/* Текст цитаты */
+.quote-text {
+    font-size: 1.8em;
+    line-height: 1.7;
+    color: #2d3748;
+    margin-bottom: 25px;
+    font-weight: 400;
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Автор цитаты */
+.quote-author {
+    font-size: 1.3em;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: right;
+    font-weight: 600;
+    animation: slideIn 0.6s ease-out 0.2s both;
+}
+
+/* Состояние загрузки */
+.loading {
+    text-align: center;
+    color: #667eea;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.loader {
+    width: 30px;
+    height: 30px;
+    border: 3px solid rgba(102, 126, 234, 0.2);
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Сообщение об ошибке */
+.error-message {
+    text-align: center;
+    padding: 30px;
+}
+
+.error-text {
+    color: #e74c3c;
+    font-size: 1.1em;
+    background: rgba(231, 76, 60, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid rgba(231, 76, 60, 0.3);
+}
+
+/* Контейнер для кнопки */
+.button-container {
+    text-align: center;
+    margin-top: 40px;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+/* Кнопка */
+.new-quote-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 18px 50px;
+    font-size: 1.1em;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.new-quote-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.new-quote-btn:hover::before {
+    left: 100%;
+}
+
+.new-quote-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+}
+
+.new-quote-btn:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+.new-quote-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Адаптивный дизайн */
+@media (max-width: 768px) {
+    .app-title {
+        font-size: 2em;
+    }
+    
+    .quote-box {
+        padding: 40px 30px;
+        border-radius: 20px;
+        min-height: 250px;
+    }
+    
+    .quote-text {
+        font-size: 1.3em;
+    }
+    
+    .quote-author {
+        font-size: 1.1em;
+    }
+    
+    .new-quote-btn {
+        padding: 15px 40px;
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-title {
+        font-size: 1.6em;
+    }
+    
+    .quote-box {
+        padding: 30px 20px;
+        min-height: 200px;
+    }
+    
+    .quote-text {
+        font-size: 1.1em;
+    }
+    
+    .quote-author {
+        font-size: 1em;
+    }
+}
