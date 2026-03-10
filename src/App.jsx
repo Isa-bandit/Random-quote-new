@@ -57,7 +57,18 @@ const App = () => {
       delete window[callbackName];
     };
 
-    script.src = `http://api.forismatic.com/api/1.0/?method=getQuote&key=${randomKey}&format=jsonp&lang=en&jsonp=${callbackName}`;
+ const fetchQuote = async () => {
+  const proxy = "https://corsproxy.io?"; // Free reliable proxy
+  const url = `http://api.forismatic.com`;
+
+  try {
+    const response = await fetch(proxy + encodeURIComponent(url));
+    const data = await response.json();
+    console.log(`${data.quoteText} — ${data.quoteAuthor}`);
+  } catch (error) {
+    console.error("Error fetching quote:", error);
+  }
+};
     document.head.appendChild(script);
   };
 
